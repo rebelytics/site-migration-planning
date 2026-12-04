@@ -1,0 +1,8 @@
+# Line ceilings for the reference files, read by the skill-bundle validator.
+# One line per file: <file.md> <ceiling> [<short reason for the last raise>]
+# Over its ceiling, a file with more than 8 load triggers is split by episode;
+# one with 8 or fewer is trimmed, or its ceiling raised with a short reason.
+# A ceiling more than 3 lines above its file's count is lowered to the count.
+content-inventory.md 115
+old-vs-new-crawl-comparison.md 76
+staging-and-launch.md 104
