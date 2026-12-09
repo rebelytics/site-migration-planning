@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/site-migration-planning
-  version: "1.0.0"
-  core_max_lines: "162"
+  version: "1.1.0"
+  core_max_lines: "164"
 ---
 
 # Site Migration Planning
@@ -99,6 +99,7 @@ The phases run in this order because each one's output is the next one's input. 
 - **Capacity:** the team's holiday waits a couple of weeks. Problems surface in the first days and must be fixed immediately.
 - **Crawl-rate control:** before advising any limit, check whether the search console still offers one and what it does. In doubt, let the search engines choose the rate; a limited rate also delays the processing of the migration.
 - **Domain switch:** set up and verify the search console properties for the new host early, before launch; use Google Search Console's Change of Address tool after checking in its documentation that it still exists and what it covers; expect a temporary loss even when everything is right; keep the old domains and their certificates. The details are in `references/staging-and-launch.md`.
+- **Same-domain platform switch** (new host or platform, same domain): a DNS-verified domain property exists before the switch; no indexing request or sitemap resubmission until the search engine's live test shows the new site; every DNS record the new host needs is checked against existing wildcards before saving; the apex redirect host and its hop count are decided in the plan and checked by `redirect-verification`. The details are in `references/staging-and-launch.md`.
 
 ## Outputs
 
@@ -127,6 +128,7 @@ Re-read before handing any of the outputs over:
 9. Nothing in the deliverable states a current setting of a search console, a crawler or a search engine as fact; each such point is a check instruction.
 10. Examples in the deliverable are the engagement's own data; no figure from this skill's examples was passed off as the client's.
 11. For a domain switch: the old domains and certificates are on the keep-forever list, the external links the business controls are listed for updating, the outreach list for important backlinks exists, and the stakeholders have been told to expect a temporary loss.
+12. For a same-domain platform switch: the DNS-verified domain property, the list of DNS records the new host needs with each checked against existing wildcards, the live-test gate before indexing requests, and the apex redirect host with its hop count are in the plan.
 
 If a check fails, fix the deliverable and re-run the check before handing over.
 
@@ -136,7 +138,7 @@ Each pointer names its trigger. When an episode fires, load the file before doin
 
 - `references/content-inventory.md` — the union of sources with what each finds and misses, the 90%-of-traffic retention rule, potential pages, backlinked URLs, PDFs, images and other file types, keyword targeting, and the inventory table. **Load before building or reviewing a content inventory, before deciding what the new site keeps, and when a stakeholder proposes deleting content.**
 - `references/old-vs-new-crawl-comparison.md` — crawl setup for both sites, the per-page comparison axes (internal links, anchor text, breadcrumbs, click depth, navigation membership, JavaScript-rendered content, mobile URLs), migrating what already works and the history of past SEO changes, and the verdict table. **Load before specifying or reading an old-versus-new comparison, when a navigation or template redesign is proposed, and when the old or new site depends on JavaScript or separate mobile URLs.**
-- `references/staging-and-launch.md` — staging protection and robots rules, real 404s, crawler access, launch-week capacity, the leftover crawls, error pages and 503, the monitoring list, when success is readable, and the domain-switch extras. **Load before checking or specifying a staging environment, before launch week, and whenever the migration includes a domain switch or a consolidation of several domains.**
+- `references/staging-and-launch.md` — staging protection and robots rules, real 404s, crawler access, launch-week capacity, the leftover crawls, error pages and 503, the monitoring list, when success is readable, the domain-switch extras and the same-domain platform switch. **Load before checking or specifying a staging environment, before launch week, and whenever the migration includes a domain switch, a consolidation of several domains, or a host or platform switch on the same domain.**
 - `references/ceilings.txt` — line ceilings for the reference files, read by the skill-bundle validator; never loaded for the method.
 
 ## Companions

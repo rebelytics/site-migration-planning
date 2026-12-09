@@ -1,8 +1,8 @@
 # Staging and launch — reference for the site-migration-planning skill (Eoghan Henn and contributors)
 
-Load triggers: checking or specifying a staging environment; a staging site is blocked by robots.txt or set to noindex; a vendor testing tool needs to reach a staging page; planning launch week; the site is down or expected to be down during the switch; setting up launch monitoring; the migration includes a domain switch or merges several domains; stakeholders ask when the migration can be called a success
+Load triggers: checking or specifying a staging environment; a staging site is blocked by robots.txt or set to noindex; a vendor testing tool needs to reach a staging page; planning launch week; the site is down or expected to be down during the switch; setting up launch monitoring; the migration includes a domain switch, merges several domains or moves the site to a new host or platform on the same domain; stakeholders ask when the migration can be called a success
 
-Reference file for the `site-migration-planning` skill. The core `SKILL.md` (the mental model, the rules that fire on every invocation, the intake, the phase sequence and the delivery check) applies alongside this file. This file covers Phases 5, 7 and 8 and the domain-switch extras. The staging redirect test, the cutover sequence and the post-switch verification of the old URLs belong to the published companion `redirect-verification` (https://github.com/rebelytics/redirect-verification) and are not restated here.
+Reference file for the `site-migration-planning` skill. The core `SKILL.md` (the mental model, the rules that fire on every invocation, the intake, the phase sequence and the delivery check) applies alongside this file. This file covers Phases 5, 7 and 8, the domain-switch extras and the same-domain platform switch. The staging redirect test, the cutover sequence and the post-switch verification of the old URLs belong to the published companion `redirect-verification` (https://github.com/rebelytics/redirect-verification) and are not restated here.
 
 ## Contents
 
@@ -16,6 +16,7 @@ Reference file for the `site-migration-planning` skill. The core `SKILL.md` (the
 - When success is readable
 - Crawl-rate control
 - Domain-switch extras
+- Same-domain platform switch
 
 ---
 
@@ -102,3 +103,12 @@ A domain switch — to a new domain, or a consolidation of several domains into 
 - **Search console properties for the new domain are created and verified before launch**, with every host and protocol, so data arrives from the first day. It can take days for a new property to show data, and the first days are when the monitoring matters most. Use Google Search Console's Change of Address tool after checking its documentation for whether it still exists, what it covers (for example, whether it handles a domain move but not a path change) and its preconditions; other search engines' webmaster tools may offer an equivalent, which is checked in their documentation rather than assumed.
 - **A domain that was never live carries nothing.** Redirecting unused, parked domains into the new site is housekeeping, not a ranking gain, and a property for them does no harm but shows nothing.
 - **Stakeholder awareness** for a domain switch is a line item of its own: the dip, the keep-forever list, the external link updates and the outreach all need budget and people after the launch that is otherwise treated as the end of the project.
+
+## Same-domain platform switch
+
+A move to a new host or platform that keeps the domain removes everything the old system silently provided, including what only proved ownership of it. List those items before the switch, with an owner each:
+
+- **A DNS-verified domain property exists before the switch.** A URL-prefix property verified by a method that lives on the old site (an HTML file, a meta tag, an analytics or tag-manager snippet) loses its verification when the old site goes; a property verified in DNS survives any hosting change.
+- **No indexing request or sitemap resubmission until the search engine's live test shows the new site.** The search engine's own DNS resolution lags the change, so in that window a live test, an indexing request or a resubmission acts on the old server. Re-run the live test until it renders the new site, then request.
+- **List every DNS record the new host needs** (address records, host-verification and certificate-challenge TXT records) **and check each against existing wildcards before saving.** A record at a specific name ends the wildcard (`*`) for that name for every record type, so a TXT record at `www` stops `www` resolving through the wildcard; add the explicit A or CNAME record for that name first.
+- **Decide which host serves the apex redirect, and its hop count, in the plan.** A new host may not redirect the apex as configured, leaving it on the old server with an extra hop to the canonical host. Hand the apex and every host variant to `redirect-verification` as rows of the mapping.
