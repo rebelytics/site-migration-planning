@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/site-migration-planning
-  version: "1.1.0"
+  version: "1.2.0"
   core_max_lines: "164"
 ---
 
@@ -45,7 +45,7 @@ Establish these before planning anything; each answer changes the phases that ap
 | Where is the project: concept open, concept frozen, in development, staging exists, launch date set? | The later the entry, the fewer losses can still be prevented. State explicitly which losses can no longer be prevented and can only be mitigated. |
 | Who owns what: SEO, development, agency, content, hosting, DNS and certificates, the redirect implementation? | Every item in the plan needs an owner. Redirects routinely pass through several hands; the owner is the person who can see the server. |
 | What data is available: analytics tool, search console properties (all hosts and protocols), ranking tool, link data, server logs, a crawl of the old site? | The inventory is the union of these sources. A missing source is named as a gap in the inventory, not silently skipped. |
-| Launch date, and who is available in the three to four weeks after it? | Capacity after launch is a plan item; see the launch-week rules. |
+| Launch date, and who is available in the three to four weeks after it? | Capacity after launch is a plan item; see the launch-week rules. An announced or running core update does not move the launch date: the plan records the overlap as an analysis caveat (`references/staging-and-launch.md`, "Launch-week capacity and launch timing"). |
 | For a domain switch or consolidation: has the structural decision been taken (how many site versions, which domains, directories or subdomains)? | If not, that decision comes first, with the published companion `international-site-architecture` (https://github.com/rebelytics/international-site-architecture); this skill plans the move once the target structure is fixed. |
 | Is staging protected, how, which robots.txt does it serve, and does it answer a made-up path with a real 404? | Decides whether staging can be crawled and tested at all. |
 | Does the old site have separate mobile URLs, JavaScript-rendered content or links, or pages served differently per device? | Each is a comparison axis that a plain desktop crawl misses. |
@@ -86,7 +86,7 @@ The phases run in this order because each one's output is the next one's input. 
 
 ### Phase 8 — Hand to reporting
 
-**Rule: after launch week, progress reporting goes to whatever reporting the engagement uses for migration progress, with the baselines this skill recorded.** Hand over: the pre-launch count of organic landing pages, the indexed-page count, the KPI baselines (revenue or leads from organic search), the keep list, the mapping version and the switch date and time. Success is not readable before three to four weeks after launch; say so in the hand-over.
+**Rule: after launch week, progress reporting goes to whatever reporting the engagement uses for migration progress, with the baselines this skill recorded.** Hand over: the pre-launch count of organic landing pages, the indexed-page count, the KPI baselines (revenue or leads from organic search), the keep list, the mapping version, the switch date and time, and the start and end dates of any core update the launch overlapped. Success is not readable before three to four weeks after launch; say so in the hand-over.
 
 ## Launch-week rules
 
@@ -124,7 +124,7 @@ Re-read before handing any of the outputs over:
 5. Staging is protected by authentication or an IP allow-list, serves the production robots.txt and noindex rules, and answers a made-up path with a real 404. No `Disallow: /`, no blanket noindex.
 6. Crawl and index decisions came from `indexing-and-crawl-control` and are deployed on staging; nothing here decided what may be indexed.
 7. The mapping covers the whole must-not-fail set, every target is the canonical equivalent, PDFs, images and mobile URLs are included, and the hand-over to `redirect-verification` is logged with the mapping version.
-8. The launch-week plan names the pre- and post-launch leftover crawls, the 503 rule, the error-page requirements and the monitoring list with baselines.
+8. The launch-week plan names the pre- and post-launch leftover crawls, the 503 rule, the error-page requirements and the monitoring list with baselines. A core update overlapping the launch is recorded with its start and end dates as an analysis caveat; no advice moves the launch date for it.
 9. Nothing in the deliverable states a current setting of a search console, a crawler or a search engine as fact; each such point is a check instruction.
 10. Examples in the deliverable are the engagement's own data; no figure from this skill's examples was passed off as the client's.
 11. For a domain switch: the old domains and certificates are on the keep-forever list, the external links the business controls are listed for updating, the outreach list for important backlinks exists, and the stakeholders have been told to expect a temporary loss.
@@ -138,7 +138,7 @@ Each pointer names its trigger. When an episode fires, load the file before doin
 
 - `references/content-inventory.md` — the union of sources with what each finds and misses, the 90%-of-traffic retention rule, potential pages, backlinked URLs, PDFs, images and other file types, keyword targeting, and the inventory table. **Load before building or reviewing a content inventory, before deciding what the new site keeps, and when a stakeholder proposes deleting content.**
 - `references/old-vs-new-crawl-comparison.md` — crawl setup for both sites, the per-page comparison axes (internal links, anchor text, breadcrumbs, click depth, navigation membership, JavaScript-rendered content, mobile URLs), migrating what already works and the history of past SEO changes, and the verdict table. **Load before specifying or reading an old-versus-new comparison, when a navigation or template redesign is proposed, and when the old or new site depends on JavaScript or separate mobile URLs.**
-- `references/staging-and-launch.md` — staging protection and robots rules, real 404s, crawler access, launch-week capacity, the leftover crawls, error pages and 503, the monitoring list, when success is readable, the domain-switch extras and the same-domain platform switch. **Load before checking or specifying a staging environment, before launch week, and whenever the migration includes a domain switch, a consolidation of several domains, or a host or platform switch on the same domain.**
+- `references/staging-and-launch.md` — staging protection and robots rules, real 404s, crawler access, launch-week capacity, launch timing around a core update, the leftover crawls, error pages and 503, the monitoring list, when success is readable, the domain-switch extras and the same-domain platform switch. **Load before checking or specifying a staging environment, before the launch date is fixed or a hold for a core update is proposed, before launch week, and whenever the migration includes a domain switch, a consolidation of several domains, or a host or platform switch on the same domain.**
 - `references/ceilings.txt` — line ceilings for the reference files, read by the skill-bundle validator; never loaded for the method.
 
 ## Companions

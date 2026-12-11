@@ -1,6 +1,6 @@
 # Staging and launch — reference for the site-migration-planning skill (Eoghan Henn and contributors)
 
-Load triggers: checking or specifying a staging environment; a staging site is blocked by robots.txt or set to noindex; a vendor testing tool needs to reach a staging page; planning launch week; the site is down or expected to be down during the switch; setting up launch monitoring; the migration includes a domain switch, merges several domains or moves the site to a new host or platform on the same domain; stakeholders ask when the migration can be called a success
+Load triggers: checking or specifying a staging environment; a staging site is blocked by robots.txt or set to noindex; a vendor testing tool needs to reach a staging page; planning launch week or its date, including a proposed hold for a core update; the site is down or expected to be down during the switch; setting up launch monitoring; the migration includes a domain switch, merges several domains or moves the site to a new host or platform on the same domain; stakeholders ask when the migration can be called a success
 
 Reference file for the `site-migration-planning` skill. The core `SKILL.md` (the mental model, the rules that fire on every invocation, the intake, the phase sequence and the delivery check) applies alongside this file. This file covers Phases 5, 7 and 8, the domain-switch extras and the same-domain platform switch. The staging redirect test, the cutover sequence and the post-switch verification of the old URLs belong to the published companion `redirect-verification` (https://github.com/rebelytics/redirect-verification) and are not restated here.
 
@@ -9,7 +9,7 @@ Reference file for the `site-migration-planning` skill. The core `SKILL.md` (the
 - Staging protection
 - Production robots.txt and noindex rules on staging
 - Real 404s and crawler access
-- Launch-week capacity
+- Launch-week capacity and launch timing
 - The leftover crawls
 - Error pages and the 503
 - The monitoring list and what normal looks like
@@ -43,9 +43,11 @@ The content of those rules — which URL classes are blocked, which carry noinde
 - **The crawler can reach staging:** credentials for HTTP authentication, or a static IP on the allow-list, confirmed with a short crawl before the full one is scheduled. A crawl that returns 401 for everything is not a comparison.
 - **The staging check** recorded in the planning record: protection method; production robots.txt deployed (yes/no, with the date); noindex rules deployed; real 404 confirmed; crawler access confirmed.
 
-## Launch-week capacity
+## Launch-week capacity and launch timing
 
 Something goes wrong at every launch, however well it is planned. The plan therefore reserves SEO and development capacity for troubleshooting in the weeks after launch, agreed in Phase 1 and confirmed before the launch date is fixed. The team's holiday waits a couple of weeks: most problems surface in the first days and must be fixed immediately, and the people who can fix them are the people who built the site.
+
+**Launch timing around a core update.** An announced or running search-engine core update is not a reason to move the launch date. The plan records the overlap and the update's start and end dates as an analysis caveat, and the reporting hand-over carries them. Name the cost plainly: movements in the overlap window are harder to attribute, because the update's effects and the launch's can coincide. Whether that cost justifies a different date is the business's decision, not the plan's; the failure shape is advice that holds a launch for an external event the business never weighed.
 
 ## The leftover crawls
 

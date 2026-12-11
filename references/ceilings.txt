@@ -5,6 +5,6 @@
 # A ceiling more than 3 lines above its file's count is lowered to the count.
 content-inventory.md 115
 old-vs-new-crawl-comparison.md 76
-staging-and-launch.md 114 the same-domain platform switch: verification property, live-test gate, DNS wildcard shadowing, apex redirect host
+staging-and-launch.md 116 launch timing around a core update: the overlap recorded as an analysis caveat, the date left to the business
 # The core's ceiling is metadata.core_max_lines in SKILL.md; its raises are recorded here as comments:
 # SKILL.md core_max_lines 164 the same-domain platform switch launch-week rule and its delivery-check item
